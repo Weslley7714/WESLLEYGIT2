@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Convite - Aniversário da Agatha Luara</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Comic Sans MS', cursive;
+      background: linear-gradient(to bottom, #89cff0, #ffffff);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      overflow: hidden;
+      text-align: center;
+      color: #004aad;
+      /* FONTE PRINCIPAL MAIOR */
+      font-size: 18px; 
+    }
+    #convite {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      animation: fadeIn 1s ease-in-out;
+      padding: 20px;
+      z-index: 5;
+      /* Define a altura mínima para centralizar bem na tela */
+      min-height: 100%;
+    }
+    /* Estilos para o Container do GIF */
+    #gif-container {
+      display: none; /* INICIALMENTE ESCONDIDO */
+      position: fixed; /* MUDANÇA: Usamos fixed para garantir que ele cubra a viewport inteira */
+      top: 0;
+      left: 0;
+      z-index: 9999; /* Z-INDEX MUITO ALTO: Garante que nada fique sobre ele */
+      background-color: #89cff0; 
+      width: 100%;
+      height: 100%;
+      box-sizing: border-box;
+      justify-content: center;
+      align-items: center;
+    }
+    #gif-container img {
+      max-width: 90%;
+      max-height: 90vh; /* Aumentei a altura máxima */
+      border-radius: 10px;
+    }
+    /* Aumenta o tamanho do título principal do convite */
+    #convite h2 {
+      font-size: 2.2em;
+    }
+    /* Aumenta o tamanho do texto do parágrafo dentro do convite */
+    #convite p {
+      font-size: 1.2em;
+      margin: 5px 0;
+    }
+    img {
+      max-width: 300px;
+      border-radius: 20px;
+      box-shadow: 0px 4px 15px rgba(0,0,0,0.2);
+      margin-top: 20px;
+    }
+    button {
+      background-color: #007BFF;
+      color: white;
+      border: none;
+      border-radius: 25px;
+      padding: 18px 30px;
+      font-size: 20px;
+      cursor: pointer;
+      margin-top: 30px;
+      transition: transform 0.2s, background 0.3s;
+      font-weight: bold;
+    }
+    button:hover {
+      background-color: #0056b3;
+      transform: scale(1.05);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div id="inicio">
+    <h1>🎉 Convite Especial 🎉</h1>
+    <button id="abrir">Abrir Convite</button>
+  </div>
+
+  <div id="gif-container">
+    <img src="Happy Lilo And Stitch GIF by Walt Disney Studios.gif" alt="Stitch Animado">
+  </div>
+
+  <div id="convite">
+    <h2>🌺 Agatha Luara faz 10 anos! 🌺</h2>
+    <p>Venha comemorar com a gente esse dia especial! 💕</p>
+    <p><strong>📅 Dia:</strong> 10 de janeiro de 2026</p>
+    <p><strong>⏰ Hora:</strong> 17:00</p>
+    <p><strong>📍 Local:</strong> Rua 15, Quadra 14, Lote 08, Esplanada 5, Valparaíso de Goiás</p>
+    <img src="D_NQ_NP_2X_757763-MLB80072851661_102024-F.webp" alt="Lilo e Stitch">
+    <button id="confirmar">Confirmar Presença 💬</button>
+  </div>
+
+  <audio id="music" loop>
+    <source src="Hawaiian Roller Coaster Ride.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const abrir = document.getElementById('abrir');
+    const convite = document.getElementById('convite');
+    const inicio = document.getElementById('inicio');
+    const music = document.getElementById('music');
+    const confirmar = document.getElementById('confirmar');
+    const gifContainer = document.getElementById('gif-container');
+    
+    // Duração do GIF em milissegundos
+    const gifDuration = 2000; 
+
+    abrir.addEventListener('click', () => {
+      // 1. Esconde a tela de início
+      inicio.style.display = 'none';
+      
+      // 2. Mostra o GIF
+      gifContainer.style.display = 'flex';
+      
+      // 3. Define a transição após 2 segundos
+      setTimeout(() => {
+        // Esconde o GIF
+        gifContainer.style.display = 'none'; 
+
+        // Tenta tocar a música
+        music.play().catch(error => {
+          // A música só deve tocar se o usuário tiver interagido (que é o clique)
+          console.log("Música não iniciada automaticamente. Erro:", error);
+        });
+        
+        // Mostra o convite principal
+        convite.style.display = 'flex';     
+      }, gifDuration);
+    });
+
+    confirmar.addEventListener('click', () => {
+      const msg = encodeURIComponent('Olá! Confirmo presença no aniversário da Agatha 🎂🌴');
+      window.open(`https://wa.me/5561995889142?text=${msg}`, '_blank');
+    });
+  </script>
+</body>
+</html>
